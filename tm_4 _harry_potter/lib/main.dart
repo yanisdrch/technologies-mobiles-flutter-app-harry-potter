@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:weather_app_1/cubit/config_cubit.dart';
-import 'package:weather_app_1/cubit/weather_cubit.dart';
+import 'package:weather_app_1/cubit/character_cubit.dart';
 import 'package:weather_app_1/cubit/weather_day_cubit.dart';
 import 'package:weather_app_1/views/pages/harry_potter_home.dart';
 
@@ -21,8 +21,8 @@ class HarryPotterApp extends StatelessWidget {
         BlocProvider<ConfigCubit>(
           create: (context) => ConfigCubit(),
         ),
-        BlocProvider<WeatherCubit>(
-          create: (context) => WeatherCubit(),
+        BlocProvider<CharacterCubit>(
+          create: (context) => CharacterCubit(),
         ),
         BlocProvider<WeatherDayCubit>(
           create: (context) => WeatherDayCubit(),

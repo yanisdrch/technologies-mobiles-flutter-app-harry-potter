@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app_1/cubit/config_cubit.dart';
-import 'package:weather_app_1/cubit/weather_cubit.dart';
+import 'package:weather_app_1/cubit/character_cubit.dart';
 import 'package:weather_app_1/main.dart';
 import 'package:weather_app_1/models/weather_data.dart';
 import 'package:weather_app_1/services/weather_service.dart';
@@ -20,12 +20,12 @@ class HarryPotterHome extends StatefulWidget {
 class _HarryPotterHomeState extends State<HarryPotterHome> {
   @override
   Widget build(BuildContext context) {
-    WeatherCubit cubit = context.read<WeatherCubit>();
+    CharacterCubit cubit = context.read<CharacterCubit>();
 
     return Scaffold(
       appBar: HarryPotterAppBar(content: "Harry Potter"),   
      body: Center(
-        child: BlocBuilder<WeatherCubit, CharacterState>(
+        child: BlocBuilder<CharacterCubit, CharacterState>(
           builder: (context, state) {
             if (state is CharacterInitial) {
               return buildInitial(context, cubit);
@@ -43,7 +43,7 @@ class _HarryPotterHomeState extends State<HarryPotterHome> {
     );
   }
 
-  Widget buildInitial(BuildContext context, WeatherCubit cubit){
+  Widget buildInitial(BuildContext context, CharacterCubit cubit){
     return Column(
       children: [
         Text("Welcome to Hogwarts"),

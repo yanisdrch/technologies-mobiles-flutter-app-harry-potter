@@ -1,4 +1,4 @@
-part of 'weather_cubit.dart';
+part of 'character_cubit.dart';
 
 @immutable
 sealed class CharacterState {}

@@ -5,13 +5,13 @@ import 'package:weather_app_1/models/weather_data.dart';
 import 'package:weather_app_1/services/character_api_provider.dart';
 import 'package:weather_app_1/services/weather_service.dart';
 
-part 'weather_state.dart';
+part 'character_state.dart';
 
-class WeatherCubit extends Cubit<CharacterState> {
+class CharacterCubit extends Cubit<CharacterState> {
   final WeatherService weatherService = WeatherService();
   final CharacterApiProvider characterApiProvider = CharacterApiProvider();
 
-  WeatherCubit() : super(CharacterInitial());
+  CharacterCubit() : super(CharacterInitial());
 
   fetchData() async {
     emit(CharacterLoading());

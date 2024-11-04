@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app_1/cubit/config_cubit.dart';
-import 'package:weather_app_1/cubit/weather_cubit.dart';
+import 'package:weather_app_1/cubit/character_cubit.dart';
 
 class HarryPotterAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HarryPotterAppBar({required this.content});
@@ -12,7 +12,7 @@ class HarryPotterAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
   ConfigCubit configCubit = context.read<ConfigCubit>();
-  WeatherCubit cubit = context.read<WeatherCubit>();
+  CharacterCubit cubit = context.read<CharacterCubit>();
       Widget? action;
     action = IconButton(
       onPressed: () {

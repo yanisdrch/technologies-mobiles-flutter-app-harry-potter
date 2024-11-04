@@ -49,6 +49,4 @@ class CharacterListDiplay extends StatelessWidget{
   }
     );
   }
-
-    
 }
