@@ -10,7 +10,7 @@ class CharacterDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: HarryPotterAppBar(content: character.name,),
+      appBar: HarryPotterAppBar(content: character.name, showCloseButton: true),
       body: Container(
         color: Theme.of(context).primaryColor,
         child: SingleChildScrollView(
