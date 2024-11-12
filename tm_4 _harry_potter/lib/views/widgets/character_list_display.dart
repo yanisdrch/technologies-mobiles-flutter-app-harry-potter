@@ -23,7 +23,7 @@ class CharacterListDiplay extends StatelessWidget{
           return ListView.builder(
       key: UniqueKey(),
       itemCount: characterData.length,
-      itemBuilder: (BuildContext context, int index) {
+      itemBuilder: (BuildContext c, int index) {
         Color backgroundColor = index %2 == 0 ?Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.primary;
         return Container(
           color: backgroundColor,
