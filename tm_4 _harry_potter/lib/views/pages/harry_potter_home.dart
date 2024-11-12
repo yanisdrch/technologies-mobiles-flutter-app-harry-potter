@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app_1/cubit/config_cubit.dart';
 import 'package:weather_app_1/cubit/character_cubit.dart';
-import 'package:weather_app_1/main.dart';
-import 'package:weather_app_1/models/weather_data.dart';
-import 'package:weather_app_1/services/weather_service.dart';
-import 'package:weather_app_1/views/widgets/coordinate_form_field.dart';
 import 'package:weather_app_1/views/widgets/harryPotterAppBar.dart';
 import 'package:weather_app_1/views/widgets/character_list_display.dart';
-import 'package:weather_app_1/views/widgets/weather_display.dart';
 
 class HarryPotterHome extends StatefulWidget {
   const HarryPotterHome({super.key});

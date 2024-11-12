@@ -21,10 +21,10 @@ class CharacterListDiplay extends StatelessWidget{
     return  BlocBuilder<ConfigCubit, ConfigState>(
         builder: (context, state) {
           return ListView.builder(
-      key: ValueKey(state.isDarkMode),
+      key: UniqueKey(),
       itemCount: characterData.length,
       itemBuilder: (BuildContext context, int index) {
-        Color backgroundColor = index %2 == 0 ?Theme.of(context).colorScheme.secondary : Theme.of(context).primaryColor;
+        Color backgroundColor = index %2 == 0 ?Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.primary;
         return Container(
           color: backgroundColor,
           child: ListTile(
