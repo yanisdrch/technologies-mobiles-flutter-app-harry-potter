@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app_1/cubit/favorites_cubit.dart';
 import 'package:weather_app_1/models/character_model.dart';
 import 'package:weather_app_1/views/widgets/harryPotterAppBar.dart';
 
@@ -10,7 +12,26 @@ class CharacterDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: HarryPotterAppBar(content: character.name, showCloseButton: true),
+      appBar: HarryPotterAppBar(
+        content: character.name, 
+        showCloseButton: true,
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.read<FavoritesCubit>().toggleFavorite(character.id);
+            },
+            icon: BlocBuilder<FavoritesCubit, FavoritesState>(
+              builder: (context, state) {
+                final isFavorite = state.favorites.contains(character.id);
+                return Icon(
+                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: isFavorite ? Colors.red : null,
+                );
+              },
+            ),
+          ),
+        ],
+      ),
       body: Container(
         color: Theme.of(context).primaryColor,
         child: SingleChildScrollView(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app_1/cubit/config_cubit.dart';
 import 'package:weather_app_1/cubit/character_cubit.dart';
+import 'package:weather_app_1/cubit/favorites_cubit.dart';
 import 'package:weather_app_1/views/pages/harry_potter_home.dart';
 
 void main() async {
@@ -20,6 +21,9 @@ class HarryPotterApp extends StatelessWidget {
         ),
         BlocProvider<CharacterCubit>(
           create: (context) => CharacterCubit(),
+        ),
+        BlocProvider<FavoritesCubit>(
+          create: (context) => FavoritesCubit(),
         ),
       ],
       child: BlocBuilder<ConfigCubit, ConfigState>(
