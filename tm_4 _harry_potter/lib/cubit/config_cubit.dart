@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:weather_app_1/services/storage_service.dart';
+import 'package:weather_app_1/data/services/storage_service.dart';
 
 part 'config_state.dart';
 

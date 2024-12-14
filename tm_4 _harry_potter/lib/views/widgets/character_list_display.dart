@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app_1/cubit/config_cubit.dart';
 import 'package:weather_app_1/cubit/favorites_cubit.dart';
-import 'package:weather_app_1/models/character_model.dart';
+import 'package:weather_app_1/data/models/character_model.dart';
 import 'package:weather_app_1/views/pages/Character_detail.dart';
 
 class CharacterListDiplay extends StatelessWidget{
