@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:weather_app_1/models/character_model.dart';
-import 'package:weather_app_1/services/character_api_provider.dart';
+import 'package:weather_app_1/data/models/character_model.dart';
+import 'package:weather_app_1/data/services/character_api_provider.dart';
 
 part 'character_state.dart';
 
