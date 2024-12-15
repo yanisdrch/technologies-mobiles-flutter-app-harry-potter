@@ -29,20 +29,13 @@ class HarryPotterAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: onClose ?? () => Navigator.pop(context),
               icon: const Icon(Icons.arrow_back),
             )
-          : null,
-      actions: [
-        BlocBuilder<FavoritesCubit, FavoritesState>(
-          builder: (context, state) {
-            return IconButton(
+          : IconButton(
+              icon: const Icon(Icons.menu),
               onPressed: () {
-                context.read<FavoritesCubit>().toggleShowFavorites();
+                Scaffold.of(context).openDrawer();
               },
-              icon: Icon(
-                state.showingFavoritesOnly ? Icons.star : Icons.star_border,
-              ),
-            );
-          },
-        ),
+            ),
+      actions: [
         BlocBuilder<ConfigCubit, ConfigState>(
           builder: (context, state) {
             return IconButton(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app_1/cubit/character_cubit.dart';
+import 'package:weather_app_1/cubit/favorites_cubit.dart';
 import 'package:weather_app_1/views/widgets/harryPotterAppBar.dart';
 import 'package:weather_app_1/views/widgets/character_list_display.dart';
 
@@ -17,8 +18,43 @@ class _HarryPotterHomeState extends State<HarryPotterHome> {
     CharacterCubit cubit = context.read<CharacterCubit>();
 
     return Scaffold(
-      appBar: HarryPotterAppBar(content: "Harry Potter"),   
-     body: Center(
+      appBar: HarryPotterAppBar(content: "Harry Potter"),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              child: const Text(
+                'Harry Potter',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Home'),
+              onTap: () {
+                context.read<FavoritesCubit>().toggleShowFavorites(false);
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.favorite),
+              title: const Text('Favoris'),
+              onTap: () {
+                context.read<FavoritesCubit>().toggleShowFavorites(true);
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+      body: Center(
         child: BlocBuilder<CharacterCubit, CharacterState>(
           builder: (context, state) {
             if (state is CharacterInitial) {

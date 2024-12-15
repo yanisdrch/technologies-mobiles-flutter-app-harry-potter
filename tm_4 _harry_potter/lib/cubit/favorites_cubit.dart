@@ -13,8 +13,8 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     emit(state.copyWith(favorites: currentFavorites));
   }
 
-  void toggleShowFavorites() {
-    emit(state.copyWith(showingFavoritesOnly: !state.showingFavoritesOnly));
+  void toggleShowFavorites(bool show) {
+    emit(state.copyWith(showingFavoritesOnly: show));
   }
 }
 
