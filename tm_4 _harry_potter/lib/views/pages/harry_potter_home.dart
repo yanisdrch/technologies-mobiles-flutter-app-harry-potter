@@ -23,7 +23,9 @@ class _HarryPotterHomeState extends State<HarryPotterHome> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            DrawerHeader(
+            // Remplacer DrawerHeader par un Container plus compact
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 48, 16, 8),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
               ),
