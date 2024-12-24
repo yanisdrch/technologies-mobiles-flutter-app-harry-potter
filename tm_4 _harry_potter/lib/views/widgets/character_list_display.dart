@@ -4,8 +4,7 @@ import 'package:weather_app_1/cubit/favorites_cubit.dart';
 import 'package:weather_app_1/data/models/character_model.dart';
 import 'package:weather_app_1/views/pages/Character_detail.dart';
 
-class CharacterListDiplay extends StatelessWidget{
-
+class CharacterListDiplay extends StatefulWidget {
   const CharacterListDiplay({
     super.key,
     required this.characterData,
@@ -14,18 +13,49 @@ class CharacterListDiplay extends StatelessWidget{
   final List<CharacterModel> characterData;
 
   @override
+  State<CharacterListDiplay> createState() => _CharacterListDiplayState();
+}
+
+class _CharacterListDiplayState extends State<CharacterListDiplay> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-
-    characterData[1].image;
-
     return BlocBuilder<FavoritesCubit, FavoritesState>(
       builder: (context, favoritesState) {
         final filteredData = favoritesState.showingFavoritesOnly 
-          ? characterData.where((char) => favoritesState.favorites.contains(char.id)).toList()
-          : characterData;
+          ? widget.characterData.where((char) => favoritesState.favorites.contains(char.id)).toList()
+          : widget.characterData;
+
+        if (filteredData.isEmpty && favoritesState.showingFavoritesOnly) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: const [
+                Icon(Icons.favorite_border, size: 64),
+                SizedBox(height: 16),
+                Text(
+                  'No favorites yet',
+                  style: TextStyle(fontSize: 18),
+                ),
+                Text(
+                  'Add characters to your favorites',
+                  style: TextStyle(fontSize: 14),
+                ),
+              ],
+            ),
+          );
+        }
 
         return ListView.builder(
-          key: UniqueKey(),
+          controller: _scrollController,  
+          key: const PageStorageKey<String>('character_list'),
           itemCount: filteredData.length,
           itemBuilder: (BuildContext c, int index) {
             final character = filteredData[index];
@@ -36,10 +66,10 @@ class CharacterListDiplay extends StatelessWidget{
             return Container(
               color: backgroundColor,
               child: ListTile(
-                leading: CircleAvatar( //Todo foreground
+                leading: CircleAvatar(
                   backgroundImage: character.image.isEmpty
-                   ? AssetImage('assets/images/placeholder.png') as ImageProvider<Object>
-                   : NetworkImage(character.image),
+                    ? AssetImage('assets/images/placeholder.png') as ImageProvider<Object>
+                    : NetworkImage(character.image),
                 ),
                 title: Text(character.name, style: Theme.of(context).textTheme.bodyLarge,),
                 subtitle: Text(character.house, style: Theme.of(context).textTheme.bodyMedium),

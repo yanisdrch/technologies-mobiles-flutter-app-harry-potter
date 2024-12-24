@@ -23,7 +23,6 @@ class _HarryPotterHomeState extends State<HarryPotterHome> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            // Remplacer DrawerHeader par un Container plus compact
             Container(
               padding: const EdgeInsets.fromLTRB(16, 48, 16, 8),
               decoration: BoxDecoration(
@@ -38,18 +37,24 @@ class _HarryPotterHomeState extends State<HarryPotterHome> {
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.home),
-              title: const Text('Home'),
+              leading: const Icon(Icons.list),
+              title: const Text('All Characters'),
               onTap: () {
                 context.read<FavoritesCubit>().toggleShowFavorites(false);
+                if (context.read<CharacterCubit>().state is CharacterInitial) {
+                  cubit.fetchData();
+                }
                 Navigator.pop(context);
               },
             ),
             ListTile(
               leading: const Icon(Icons.favorite),
-              title: const Text('Favoris'),
+              title: const Text('Favorites'),
               onTap: () {
                 context.read<FavoritesCubit>().toggleShowFavorites(true);
+                if (context.read<CharacterCubit>().state is CharacterInitial) {
+                  cubit.fetchData();
+                }
                 Navigator.pop(context);
               },
             ),
